@@ -57,7 +57,7 @@ const authMiddleware = (req, res, next) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/email', authMiddleware, emailRoutes);
 app.use('/api/coding', authMiddleware, codingRoutes);
-app.use('/api/task', authMiddleware, taskRoutes);
+app.use('/api/task', taskRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
