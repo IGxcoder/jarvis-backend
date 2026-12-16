@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jarvis_bg">#050505</color>
+    <color name="jarvis_cyan">#00ffff</color>
+    <color name="jarvis_text">#ffffff</color>
+    <string name="app_name">Jarvis</string>
+    <string name="status_active">Always Active - Listening</string>
+    <string name="jarvis_label">JARVIS</string>
+</resources>

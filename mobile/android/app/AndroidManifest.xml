@@ -1,0 +1,43 @@
+// Android Manifest - Jarvis Assistant
+// Requires: CALL_PHONE, RECORD_AUDIO, CAMERA, SYSTEM_ALERT_WINDOW, READ_CALL_LOG, WRITE_CALL_LOG
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.jarvis.assistant">
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.CALL_PHONE"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.READ_CALL_LOG"/>
+    <uses-permission android:name="android.permission.WRITE_CALL_LOG"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+
+    <application
+        android:name=".JarvisApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Jarvis"
+        android:theme="@style/JarvisTheme">
+
+        <service
+            android:name=".services.JarvisListenerService"
+            android:enabled="true"
+            android:exported="true"
+            android:foregroundServiceType="microphone|camera"/>
+
+        <receiver android:name=".receivers.LockScreenReceiver"/>
+        <receiver android:name=".receivers.CallReceiver"/>
+
+        <activity android:name=".ui.JarvisActivity"
+            android:launchMode="singleTop"
+            android:showOnLockScreen="true"
+            android:turnScreenOn="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

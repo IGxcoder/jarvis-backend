@@ -1,0 +1,77 @@
+// Jarvis 3D Web UI - React + Three.js
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis AI Assistant</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #050505; color: #00ffff; font-family: 'Orbitron', sans-serif; overflow: hidden; }
+        #canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .ui { position: relative; z-index: 10; text-align: center; padding: 50px; }
+        h1 { font-size: 4rem; letter-spacing: 10px; text-shadow: 0 0 20px #00ffff; }
+        .status { margin-top: 20px; font-size: 1.2rem; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .input-box { margin-top: 40px; }
+        input { padding: 15px; font-size: 1.2rem; background: rgba(0,255,255,0.1); border: 1px solid #00ffff; color: #00ffff; border-radius: 5px; width: 300px; }
+        button { padding: 15px 30px; font-size: 1.2rem; background: #00ffff; color: #000; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="ui">
+        <h1>JARVIS</h1>
+        <div class="status">Always Active - Listening</div>
+        <div class="input-box">
+            <input type="text" id="command" placeholder="Give command to Jarvis...">
+            <button onclick="sendCommand()">Execute</button>
+        </div>
+    </div>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.position.z = 5;
+
+        const geometry = new THREE.IcosahedronGeometry(2, 0);
+        const material = new THREE.MeshBasicMaterial({ color: 0x00ffff, wireframe: true });
+        const jarvisSphere = new THREE.Mesh(geometry, material);
+        scene.add(jarvisSphere);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            jarvisSphere.rotation.x += 0.01;
+            jarvisSphere.rotation.y += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth/window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        async function sendCommand() {
+            const input = document.getElementById('command');
+            const res = await fetch('https://jarvis-backend.onrender.com/api/task/execute', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ command: input.value, deviceId: 'web-user' })
+            });
+            const data = await res.json();
+            alert('Jarvis: ' + data.result);
+        }
+    </script>
+</body>
+</html>

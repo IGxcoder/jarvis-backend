@@ -1,0 +1,27 @@
+// activity_jarvis.xml - Futuristic Jarvis UI
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#050505">
+
+    <TextView
+        android:id="@+id/jarvisLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="JARVIS"
+        android:textSize="40sp"
+        android:textColor="#00ffff"
+        android:layout_centerInParent="true"/>
+
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Always Active - Listening"
+        android:textSize="16sp"
+        android:textColor="#00ffff"
+        android:layout_below="@id/jarvisLabel"
+        android:layout_centerHorizontal="true"/>
+
+</RelativeLayout>

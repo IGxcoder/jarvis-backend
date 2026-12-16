@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="JarvisTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#00ffff</item>
+        <item name="android:windowBackground">#050505</item>
+    </style>
+</resources>
